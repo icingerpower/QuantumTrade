@@ -13,10 +13,11 @@ class FunctionAbstract
 {
 public:
     static const QList<const FunctionAbstract *> &allFunctions();
+    static const FunctionAbstract * getFunction(const QString &id);
     virtual QString id() const = 0;
     virtual QString name() const = 0;
     virtual QString description() const = 0;
-    virtual double transform(double value, double valuePrevious) = 0;
+    virtual double transform(double value, double valuePrevious) const = 0;
     class Recorder{
     public:
         Recorder(const FunctionAbstract *streamReader);

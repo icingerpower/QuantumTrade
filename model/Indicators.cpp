@@ -81,6 +81,32 @@ Qt::ItemFlags Indicators::flags(const QModelIndex &index) const
     return Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable;
 }
 
+QStringList Indicators::getSelectedIndicatorIds() const
+{
+    QStringList ids;
+    for (const auto &info : m_functionInfos)
+    {
+        if (info.checked)
+        {
+            ids << info.id;
+        }
+    }
+    return ids;
+}
+
+QStringList Indicators::getSelectedIndicatorNames() const
+{
+    QStringList names;
+    for (const auto &info : m_functionInfos)
+    {
+        if (info.checked)
+        {
+            names << info.name;
+        }
+    }
+    return names;
+}
+
 void Indicators::_loadFromSettings()
 {
     auto settings = WorkingDirectoryManager::instance()->settingsLocalIfClient();

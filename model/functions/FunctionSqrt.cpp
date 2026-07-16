@@ -19,7 +19,7 @@ QString FunctionSqrt::description() const
     return QObject::tr("Return the square root");
 }
 
-double FunctionSqrt::transform(double value, double)
+double FunctionSqrt::transform(double value, double) const
 {
     return qSqrt(value);
 }

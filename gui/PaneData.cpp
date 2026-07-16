@@ -72,6 +72,12 @@ TemplateParamsSelected *PaneData::getTemplateParamsSelected() const
                 ui->tableViewParams->model());
 }
 
+IndicatorsSelected *PaneData::getIndicatorsSelected() const
+{
+    return static_cast<IndicatorsSelected *>(
+                ui->listViewIndicators->model());
+}
+
 void PaneData::writeMessage(const QString &message)
 {
     _writeMessage(message, Qt::white);

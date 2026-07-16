@@ -18,3 +18,16 @@ Qt::ItemFlags IndicatorsSelected::flags(const QModelIndex &index) const
 {
     return Qt::ItemIsEnabled | Qt::ItemIsSelectable;
 }
+
+QStringList IndicatorsSelected::getSelectedIndicatorIds() const
+{
+    return static_cast<Indicators *>(sourceModel())
+        ->getSelectedIndicatorIds();
+}
+
+QStringList IndicatorsSelected::getSelectedIndicatorNames() const
+{
+    return static_cast<Indicators *>(sourceModel())
+        ->getSelectedIndicatorNames();
+}
+

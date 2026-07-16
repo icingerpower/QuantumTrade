@@ -1,5 +1,5 @@
-#ifndef FUNCTIONABSTRACT_H
-#define FUNCTIONABSTRACT_H
+#ifndef INDICATORABSTRACT_H
+#define INDICATORABSTRACT_H
 
 #include <QList>
 #include <deque>
@@ -13,6 +13,7 @@ class IndicatorAbstract
 {
 public:
     static QList<const IndicatorAbstract *> &allIndicators();
+    static const IndicatorAbstract * getIndicator(const QString &id);
     static QString PAR_ID_SIZE_SAMPLE;
     static QPair<QString, QString> PAR_ID_NAME_SIZE_SAMPLE;
     virtual QString id() const = 0;
@@ -42,4 +43,4 @@ INDICATOR_CLASS instance##INDICATOR_CLASS; \
     INDICATOR_CLASS::Recorder recorder##INDICATOR_CLASS{&instance##INDICATOR_CLASS};
 
 
-#endif // FUNCTIONABSTRACT_H
+#endif // INDICATORABSTRACT_H

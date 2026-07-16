@@ -11,6 +11,8 @@ class Functions : public QAbstractListModel
 
 public:
     explicit Functions(const QString &templateId, QObject *parent = nullptr);
+    QStringList getFunctionIds() const;
+    QStringList getFunctionNames() const;
 
     // Basic functionality:
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;

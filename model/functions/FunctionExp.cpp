@@ -19,7 +19,7 @@ QString FunctionExp::description() const
     return QObject::tr("return the exponential log");
 }
 
-double FunctionExp::transform(double value, double)
+double FunctionExp::transform(double value, double) const
 {
     return qExp(value);
 }

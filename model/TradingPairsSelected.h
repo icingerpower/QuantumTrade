@@ -15,6 +15,8 @@ public:
     explicit TradingPairsSelected(
         const QString &templateId, QObject *parent = nullptr);
     QMultiHash<QString, VariableAvailability> getSelectedVariables() const;
+    QMultiHash<QString, VariableAvailability> getSelectedVariablesTraded() const;
+    QMultiHash<QString, VariableAvailability> getSelectedVariablesInModel() const;
     bool filterAcceptsRow(int sourceRow,
                           const QModelIndex &sourceParent) const override;
     bool filterAcceptsColumn(int source_column,

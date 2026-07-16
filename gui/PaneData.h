@@ -13,6 +13,7 @@ class PaneData;
 
 class TradingPairsSelected;
 class TemplateParamsSelected;
+class IndicatorsSelected;
 
 class PaneData : public QWidget
 {
@@ -23,6 +24,7 @@ public:
     ~PaneData();
     TradingPairsSelected *getTradingPairsSelected() const;
     TemplateParamsSelected *getTemplateParamsSelected() const;
+    IndicatorsSelected *getIndicatorsSelected() const;
 
 public slots:
     void writeMessage(const QString &message);

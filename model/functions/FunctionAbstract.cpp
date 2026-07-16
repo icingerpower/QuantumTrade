@@ -12,3 +12,17 @@ const QList<const FunctionAbstract *> &FunctionAbstract::allFunctions()
 {
     return ALL_FUNCTIONS;
 }
+
+const FunctionAbstract *FunctionAbstract::getFunction(const QString &id)
+{
+    static QHash<QString, const FunctionAbstract *> id_function
+        = []() -> QHash<QString, const FunctionAbstract *> {
+        QHash<QString, const FunctionAbstract *> _id_function;
+        for (const auto &function : ALL_FUNCTIONS)
+        {
+            _id_function[function->id()] = function;
+        }
+        return _id_function;
+    }();
+    return id_function[id];
+}

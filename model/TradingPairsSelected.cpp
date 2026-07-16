@@ -14,6 +14,18 @@ QMultiHash<QString, VariableAvailability> TradingPairsSelected::getSelectedVaria
     return tradingPairs->getSelectedVariables();
 }
 
+QMultiHash<QString, VariableAvailability> TradingPairsSelected::getSelectedVariablesTraded() const
+{
+    TradingPairs *tradingPairs = static_cast<TradingPairs *>(sourceModel());
+    return tradingPairs->getSelectedVariablesTraded();
+}
+
+QMultiHash<QString, VariableAvailability> TradingPairsSelected::getSelectedVariablesInModel() const
+{
+    TradingPairs *tradingPairs = static_cast<TradingPairs *>(sourceModel());
+    return tradingPairs->getSelectedVariablesInModel();
+}
+
 bool TradingPairsSelected::filterAcceptsRow(
     int sourceRow, const QModelIndex &) const
 {

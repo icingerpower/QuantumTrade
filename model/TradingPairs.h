@@ -14,7 +14,11 @@ class TradingPairs : public QAbstractTableModel
 public:
     static TradingPairs *instance(const QString &templateId);
     bool isRowChecked(int row) const;
+    bool isRowCheckedTraded(int row) const;
+    bool isRowCheckedInModel(int row) const;
     QMultiHash<QString, VariableAvailability> getSelectedVariables() const;
+    QMultiHash<QString, VariableAvailability> getSelectedVariablesTraded() const;
+    QMultiHash<QString, VariableAvailability> getSelectedVariablesInModel() const;
 
     QVariant headerData(int section,
                         Qt::Orientation orientation,
@@ -50,6 +54,8 @@ private:
         std::function<QVariant(const VariableAvailability *variable)> data;
     };
     QList<ColInfo> m_colInfos;
+    int m_indColTraded;
+    int m_indColModel;
 };
 
 #endif // TRADINGPAIRS_H

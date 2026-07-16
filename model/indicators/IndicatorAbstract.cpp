@@ -17,3 +17,17 @@ QList<const IndicatorAbstract *> &IndicatorAbstract::allIndicators()
 {
     return ALL_INDICATORS;
 }
+
+const IndicatorAbstract *IndicatorAbstract::getIndicator(const QString &id)
+{
+    static QHash<QString, const IndicatorAbstract *> id_indicator
+        = []() -> QHash<QString, const IndicatorAbstract *> {
+        QHash<QString, const IndicatorAbstract *> _id_indicator;
+        for (const auto &indicator : ALL_INDICATORS)
+        {
+            _id_indicator[indicator->id()] = indicator;
+        }
+        return _id_indicator;
+    }();
+    return id_indicator[id];
+}

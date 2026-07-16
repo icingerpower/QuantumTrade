@@ -24,6 +24,32 @@ Functions::Functions(const QString &templateId, QObject *parent)
     _loadFromSettings();
 }
 
+QStringList Functions::getFunctionIds() const
+{
+    QStringList ids;
+    for (const auto &info : m_functionInfos)
+    {
+        if (info.checked)
+        {
+            ids << info.id;
+        }
+    }
+    return ids;
+}
+
+QStringList Functions::getFunctionNames() const
+{
+    QStringList names;
+    for (const auto &info : m_functionInfos)
+    {
+        if (info.checked)
+        {
+            names << info.name;
+        }
+    }
+    return names;
+}
+
 int Functions::rowCount(const QModelIndex &parent) const
 {
     return m_functionInfos.size();

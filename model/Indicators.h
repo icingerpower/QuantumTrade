@@ -19,6 +19,8 @@ public:
     bool setData(const QModelIndex &index, const QVariant &value,
                  int role = Qt::EditRole) override;
     Qt::ItemFlags flags(const QModelIndex& index) const override;
+    QStringList getSelectedIndicatorIds() const;
+    QStringList getSelectedIndicatorNames() const;
 
 private:
     explicit Indicators(const QString &templateId, QObject *parent = nullptr);

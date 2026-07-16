@@ -17,7 +17,7 @@ QString FunctionPercentage::description() const
     return QObject::tr("The value in %");
 }
 
-double FunctionPercentage::transform(double value, double valuePrevious)
+double FunctionPercentage::transform(double value, double valuePrevious) const
 {
     if (valuePrevious == 0.0)
     {

@@ -12,6 +12,8 @@ TradingPairs::TradingPairs(const QString &templateId, QObject *parent)
     : QAbstractTableModel(parent)
 {
     m_settingsKey = SETTINGS_KEY_BASE + templateId;
+    m_indColTraded = -1;
+    m_indColModel = -1;
     _initColInfos();
     auto variablesAvailability = StreamReaderAbstract::allAvailableVariables();
     QList<Qt::CheckState> checkedDefault;
@@ -57,15 +59,58 @@ bool TradingPairs::isRowChecked(int row) const
     return false;
 }
 
+bool TradingPairs::isRowCheckedTraded(int row) const
+{
+    return m_checked[row][m_indColTraded] == Qt::Checked;
+}
+
+bool TradingPairs::isRowCheckedInModel(int row) const
+{
+    return m_checked[row][m_indColModel] == Qt::Checked;
+}
+
 QMultiHash<QString, VariableAvailability> TradingPairs::getSelectedVariables() const
 {
     QMultiHash<QString, VariableAvailability> selectedVariables;
     int i=0;
-    int nCols = columnCount();
     auto variablesAvailability = StreamReaderAbstract::allAvailableVariables();
     for (const auto &variableAvailability : variablesAvailability)
     {
         if (isRowChecked(i))
+        {
+            selectedVariables[variableAvailability.variable->name()]
+                = variableAvailability;
+        }
+        ++i;
+    }
+    return selectedVariables;
+}
+
+QMultiHash<QString, VariableAvailability> TradingPairs::getSelectedVariablesTraded() const
+{
+    QMultiHash<QString, VariableAvailability> selectedVariables;
+    int i=0;
+    auto variablesAvailability = StreamReaderAbstract::allAvailableVariables();
+    for (const auto &variableAvailability : variablesAvailability)
+    {
+        if (isRowCheckedTraded(i))
+        {
+            selectedVariables[variableAvailability.variable->name()]
+                = variableAvailability;
+        }
+        ++i;
+    }
+    return selectedVariables;
+}
+
+QMultiHash<QString, VariableAvailability> TradingPairs::getSelectedVariablesInModel() const
+{
+    QMultiHash<QString, VariableAvailability> selectedVariables;
+    int i=0;
+    auto variablesAvailability = StreamReaderAbstract::allAvailableVariables();
+    for (const auto &variableAvailability : variablesAvailability)
+    {
+        if (isRowCheckedInModel(i))
         {
             selectedVariables[variableAvailability.variable->name()]
                 = variableAvailability;
@@ -125,6 +170,7 @@ void TradingPairs::_initColInfos()
                   [](const VariableAvailability *variable) -> QVariant {
         return variable->variable->name();
     }};
+    m_indColTraded = m_colInfos.size();
     m_colInfos << ColInfo{"PairIsOutput",
                   tr("Traded"),
                   tr("If the pair is traded and need to be predicted"),
@@ -132,6 +178,7 @@ void TradingPairs::_initColInfos()
                   [](const VariableAvailability *variable) -> QVariant {
         return QVariant{};
     }};
+    m_indColModel = m_colInfos.size();
     m_colInfos << ColInfo{"PairIsInput",
                   tr("In Model"),
                   tr("If the pair is used as input in the model to predict values"),
